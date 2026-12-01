@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Haoyi Ye — Interactive Demos &amp; Films</title>
-  <meta name="description" content="Selected interactive prototypes and exhibition films by Haoyi Ye: TRIO WAKE and WeChoose.">
+  <title>Haoyi Ye — Portfolio Demos &amp; Videos</title>
+  <meta name="description" content="Interactive prototypes and project videos by Haoyi Ye: TRIO WAKE and WeChoose.">
   <meta name="theme-color" content="#f6f5f0">
   <link rel="icon" href="./trio-wake/favicon.svg" type="image/svg+xml">
   <style>
@@ -55,7 +55,6 @@
       padding: 0 24px;
     }
 
-    /* Compact Header */
     header {
       border-bottom: 1px solid var(--line);
       background: rgba(246, 245, 240, 0.92);
@@ -117,7 +116,6 @@
       gap: 52px;
     }
 
-    /* Project Sections */
     .project {
       display: grid;
       gap: 20px;
@@ -154,7 +152,6 @@
       color: var(--muted);
     }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -164,7 +161,6 @@
       flex-direction: column;
     }
 
-    /* Featured Interactive Card */
     .hero-card {
       display: grid;
       grid-template-columns: minmax(260px, 1.05fr) 1fr;
@@ -244,12 +240,6 @@
       background: var(--wechoose-hover);
     }
 
-    /* Media Grids */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -276,9 +266,6 @@
       object-fit: cover;
       background: #141716;
     }
-    .media-frame video.vertical-clip {
-      object-fit: contain;
-    }
     .media-frame.photo-cover img {
       object-fit: cover;
       background: #e9eff2;
@@ -289,7 +276,7 @@
     }
 
     .card-body {
-      padding: 15px 18px 18px;
+      padding: 16px 20px 20px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -308,17 +295,17 @@
     }
     .card-title {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 600;
     }
     .card-desc {
       margin: 0;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
     }
     .card-cta {
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 12px;
     }
 
     footer {
@@ -343,9 +330,6 @@
         aspect-ratio: 16 / 10;
         min-height: 0;
       }
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
       .grid-2 {
         grid-template-columns: 1fr;
       }
@@ -357,7 +341,7 @@
     <div class="wrap header-inner">
       <div class="brand">
         <span class="brand-name">Haoyi Ye</span>
-        <span class="brand-sub">Selected Interactive Demos &amp; Films</span>
+        <span class="brand-sub">Portfolio · Interactive Prototypes &amp; Videos</span>
       </div>
       <nav class="header-nav" aria-label="Projects">
         <a href="#trio-wake">01 TRIO WAKE</a>
@@ -375,7 +359,7 @@
           <span class="project-num">01</span>
           <h1 class="project-title" id="trio-heading">TRIO WAKE</h1>
         </div>
-        <span class="project-tag">Hand-Crank Wooden Automaton · Interactive 3D &amp; Exhibition Films</span>
+        <span class="project-tag">Hand-Crank Wooden Automaton · Interactive 3D &amp; Videos</span>
       </div>
 
       <article class="card hero-card">
@@ -383,24 +367,24 @@
           <img src="./trio-wake/assets/whole.webp" alt="TRIO WAKE wooden hand-crank automaton">
         </a>
         <div class="hero-body">
-          <span class="kicker">Interactive Web Prototype</span>
-          <h3>3D Hand-Crank Automaton Model</h3>
+          <span class="kicker">Interactive 3D Model</span>
+          <h3>TRIO WAKE — 3D Hand-Crank Automaton</h3>
           <p>Turn the crank directly in the browser to inspect the cam-and-linkage motion, toggle exterior and internal mechanism views, and switch between both characters.</p>
           <div class="actions">
-            <a class="btn" href="./trio-wake/index.html" target="_blank" rel="noopener">Launch 3D Model <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="./trio-wake/index.html" target="_blank" rel="noopener">Open 3D Interactive Model <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
-      <div class="grid-3">
+      <div class="grid-2">
         <article class="card">
           <div class="media-frame">
             <video controls playsinline preload="metadata" poster="./trio-wake/assets/whole.webp" src="./trio-wake/prototype-demo.mp4"></video>
           </div>
           <div class="card-body">
-            <div class="card-meta"><span>Physical Prototype</span><span>0:52</span></div>
-            <h3 class="card-title">Full Motion Walkthrough</h3>
-            <p class="card-desc">Hand-crank demonstration of the finished wooden prototype in motion.</p>
+            <div class="card-meta"><span>Prototype Video</span><span>0:52</span></div>
+            <h3 class="card-title">TRIO WAKE — Physical Prototype Demo</h3>
+            <p class="card-desc">Real wooden prototype operated by hand, showing both characters and the cam-and-linkage motion.</p>
           </div>
         </article>
 
@@ -409,20 +393,9 @@
             <video controls playsinline preload="metadata" poster="./trio-wake/assets/mixc-detail.webp" src="./trio-wake/exhibition-film.mp4"></video>
           </div>
           <div class="card-body">
-            <div class="card-meta"><span>Exhibition Film</span><span>0:10</span></div>
-            <h3 class="card-title">Prototype &amp; MixC Showcase</h3>
-            <p class="card-desc">Short cut featuring the physical prototype and Wenzhou MixC public exhibition.</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="media-frame">
-            <video class="vertical-clip" controls playsinline preload="metadata" poster="./trio-wake/assets/mixc-wide.webp" src="./trio-wake/mixc-window.mp4"></video>
-          </div>
-          <div class="card-body">
-            <div class="card-meta"><span>On-Site Clip</span><span>0:12</span></div>
-            <h3 class="card-title">MixC Exhibition Display</h3>
-            <p class="card-desc">On-site footage of TRIO WAKE installed at Wenzhou Riverside MixC.</p>
+            <div class="card-meta"><span>Official Exhibition Film</span><span>2:04</span></div>
+            <h3 class="card-title">Wenzhou MixC Exhibition — Official Film (Full)</h3>
+            <p class="card-desc">Full official "Automata Heritage" film by Wenzhou MixC &amp; Wenzhou-Kean University (TRIO WAKE featured from 1:26).</p>
           </div>
         </article>
       </div>
@@ -444,11 +417,11 @@
             <img src="./wechoose/preview.jpg" alt="WeChoose two-phone paired interactive app prototype">
           </a>
           <div class="card-body">
-            <div class="card-meta"><span class="kicker wechoose">Interactive Web Prototype</span><span>Two-Phone Demo</span></div>
-            <h3 class="card-title">WeChoose Paired App Prototype</h3>
+            <div class="card-meta"><span class="kicker wechoose">Interactive Web App</span><span>Two-Phone Demo</span></div>
+            <h3 class="card-title">WeChoose — Interactive Two-Phone App</h3>
             <p class="card-desc">Play through both synchronized shopper screens: scan products, answer clues, unlock earned discounts, or stake voluntarily on the dice roll.</p>
             <div class="card-cta">
-              <a class="btn wechoose" href="./wechoose/index.html" target="_blank" rel="noopener">Launch Interactive App <span aria-hidden="true">↗</span></a>
+              <a class="btn wechoose" href="./wechoose/index.html" target="_blank" rel="noopener">Open Two-Phone App <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -458,8 +431,8 @@
             <video controls playsinline preload="metadata" poster="./wechoose/preview.jpg" src="./wechoose/promo-film.mp4"></video>
           </div>
           <div class="card-body">
-            <div class="card-meta"><span>Promotional Film</span><span>0:45</span></div>
-            <h3 class="card-title">WeChoose Concept &amp; Story Film</h3>
+            <div class="card-meta"><span>Official Promo Film</span><span>0:45</span></div>
+            <h3 class="card-title">WeChoose — Promotional Film</h3>
             <p class="card-desc">45-second narrative film illustrating the in-store pair challenge and checkout experience.</p>
           </div>
         </article>
@@ -469,7 +442,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>Haoyi Ye · Portfolio Media Archive</span>
+      <span>Haoyi Ye · Portfolio Interactive Prototypes &amp; Videos</span>
       <a href="mailto:yh370549@gmail.com">yh370549@gmail.com</a>
     </div>
   </footer>
