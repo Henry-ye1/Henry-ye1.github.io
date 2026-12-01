@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haoyi Ye — Interactive Demos &amp; Films</title>
+  <meta name="description" content="Selected interactive prototypes and exhibition films by Haoyi Ye: TRIO WAKE and WeChoose.">
+  <meta name="theme-color" content="#f6f5f0">
+  <link rel="icon" href="./trio-wake/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Albert Sans";
+      src: url("./fonts/albertsans-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Albert Sans";
+      src: url("./fonts/albertsans-semibold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f6f5f0;
+      --surface: #fbfaf6;
+      --ink: #1d2220;
+      --muted: #5d6460;
+      --line: #e2dfd6;
+      --trio: #2f5c4e;
+      --trio-hover: #24493e;
+      --wechoose: #3c7596;
+      --wechoose-hover: #2f5f7b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Albert Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Compact Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-nav a:hover {
+      color: var(--ink);
+    }
+    .header-email {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    .header-email:hover {
+      border-color: #c8c4b8;
+    }
+
+    main {
+      padding: 36px 0 64px;
+      display: grid;
+      gap: 52px;
+    }
+
+    /* Project Sections */
+    .project {
+      display: grid;
+      gap: 20px;
+    }
+    .project-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .project-num {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .project-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .project-tag {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Featured Interactive Card */
+    .hero-card {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.05fr) 1fr;
+      align-items: stretch;
+    }
+    .hero-media {
+      background: #ece9df;
+      min-height: 240px;
+      overflow: hidden;
+      display: block;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .hero-media:hover img {
+      transform: scale(1.02);
+    }
+    .hero-body {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--trio);
+    }
+    .kicker.wechoose {
+      color: var(--wechoose);
+    }
+    .hero-body h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .hero-body p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 46ch;
+    }
+    .actions {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--trio);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--trio-hover);
+      transform: translateY(-1px);
+    }
+    .btn.wechoose {
+      background: var(--wechoose);
+    }
+    .btn.wechoose:hover {
+      background: var(--wechoose-hover);
+    }
+
+    /* Media Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .media-frame {
+      background: #141716;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-frame video,
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .media-frame video {
+      object-fit: cover;
+      background: #141716;
+    }
+    .media-frame video.vertical-clip {
+      object-fit: contain;
+    }
+    .media-frame.photo-cover img {
+      object-fit: cover;
+      background: #e9eff2;
+      transition: transform 0.35s ease;
+    }
+    .media-frame.photo-cover:hover img {
+      transform: scale(1.02);
+    }
+
+    .card-body {
+      padding: 15px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card-cta {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 34px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-name">Haoyi Ye</span>
+        <span class="brand-sub">Selected Interactive Demos &amp; Films</span>
+      </div>
+      <nav class="header-nav" aria-label="Projects">
+        <a href="#trio-wake">01 TRIO WAKE</a>
+        <a href="#wechoose">02 WeChoose</a>
+        <a class="header-email" href="mailto:yh370549@gmail.com">yh370549@gmail.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 01 TRIO WAKE -->
+    <section class="project" id="trio-wake" aria-labelledby="trio-heading">
+      <div class="project-head">
+        <div class="project-title-group">
+          <span class="project-num">01</span>
+          <h1 class="project-title" id="trio-heading">TRIO WAKE</h1>
+        </div>
+        <span class="project-tag">Hand-Crank Wooden Automaton · Interactive 3D &amp; Exhibition Films</span>
+      </div>
+
+      <article class="card hero-card">
+        <a class="hero-media" href="./trio-wake/index.html" target="_blank" rel="noopener">
+          <img src="./trio-wake/assets/whole.webp" alt="TRIO WAKE wooden hand-crank automaton">
+        </a>
+        <div class="hero-body">
+          <span class="kicker">Interactive Web Prototype</span>
+          <h3>3D Hand-Crank Automaton Model</h3>
+          <p>Turn the crank directly in the browser to inspect the cam-and-linkage motion, toggle exterior and internal mechanism views, and switch between both characters.</p>
+          <div class="actions">
+            <a class="btn" href="./trio-wake/index.html" target="_blank" rel="noopener">Launch 3D Model <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="media-frame">
+            <video controls playsinline preload="metadata" poster="./trio-wake/assets/whole.webp" src="./trio-wake/prototype-demo.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Physical Prototype</span><span>0:52</span></div>
+            <h3 class="card-title">Full Motion Walkthrough</h3>
+            <p class="card-desc">Hand-crank demonstration of the finished wooden prototype in motion.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-frame">
+            <video controls playsinline preload="metadata" poster="./trio-wake/assets/mixc-detail.webp" src="./trio-wake/exhibition-film.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Exhibition Film</span><span>0:10</span></div>
+            <h3 class="card-title">Prototype &amp; MixC Showcase</h3>
+            <p class="card-desc">Short cut featuring the physical prototype and Wenzhou MixC public exhibition.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-frame">
+            <video class="vertical-clip" controls playsinline preload="metadata" poster="./trio-wake/assets/mixc-wide.webp" src="./trio-wake/mixc-window.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>On-Site Clip</span><span>0:12</span></div>
+            <h3 class="card-title">MixC Exhibition Display</h3>
+            <p class="card-desc">On-site footage of TRIO WAKE installed at Wenzhou Riverside MixC.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 WeChoose -->
+    <section class="project" id="wechoose" aria-labelledby="wechoose-heading">
+      <div class="project-head">
+        <div class="project-title-group">
+          <span class="project-num">02</span>
+          <h2 class="project-title" id="wechoose-heading">WeChoose</h2>
+        </div>
+        <span class="project-tag">Two-Player In-Store Shopping Game · Interactive App &amp; Promo Film</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <a class="media-frame photo-cover" href="./wechoose/index.html" target="_blank" rel="noopener">
+            <img src="./wechoose/preview.jpg" alt="WeChoose two-phone paired interactive app prototype">
+          </a>
+          <div class="card-body">
+            <div class="card-meta"><span class="kicker wechoose">Interactive Web Prototype</span><span>Two-Phone Demo</span></div>
+            <h3 class="card-title">WeChoose Paired App Prototype</h3>
+            <p class="card-desc">Play through both synchronized shopper screens: scan products, answer clues, unlock earned discounts, or stake voluntarily on the dice roll.</p>
+            <div class="card-cta">
+              <a class="btn wechoose" href="./wechoose/index.html" target="_blank" rel="noopener">Launch Interactive App <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-frame">
+            <video controls playsinline preload="metadata" poster="./wechoose/preview.jpg" src="./wechoose/promo-film.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Promotional Film</span><span>0:45</span></div>
+            <h3 class="card-title">WeChoose Concept &amp; Story Film</h3>
+            <p class="card-desc">45-second narrative film illustrating the in-store pair challenge and checkout experience.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Haoyi Ye · Portfolio Media Archive</span>
+      <a href="mailto:yh370549@gmail.com">yh370549@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>

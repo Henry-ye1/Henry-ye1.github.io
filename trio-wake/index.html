@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三杯醒木：亲手转动手柄，探索一段茶歇故事，以及木偶背后的机械。">
+<meta name="theme-color" content="#f4f1e9"><title>TRIO WAKE — 摇动一段茶歇故事</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<a class="skip" href="#play">跳到手摇木偶</a>
+<header class="site-header"><a class="wordmark" href="#play">TRIO WAKE<span>三杯醒木</span></a><nav aria-label="项目导航"><a href="#play">动起来</a><a href="#making">怎样做出来</a><a href="#exhibitions">走进展场</a></nav><span class="edition">交互研究样例</span></header>
+<main>
+<section class="play-section" id="play" aria-labelledby="project-title">
+<aside class="story-side">
+<p class="project-kind">一台手摇的茶歇故事</p><h1 id="project-title">TRIO<br> WAKE<span>三杯醒木</span></h1>
+<p class="intro">困倦、举杯，再恢复活力。<br>两个角色，讲同一个人茶歇前后的状态。</p>
+<div class="side-select" aria-label="选择木偶的观看面"><button type="button" data-side="dog" aria-pressed="true"><span>茶歇之前</span>困倦的比格犬</button><button type="button" data-side="tea" aria-pressed="false"><span>茶歇之后</span>恢复活力的茶叶人</button></div>
+<div class="side-info" id="side-info"><h2 id="action-title">点头、举杯。</h2><p id="action-copy">按住画面里的手柄，绕着轴心转动。转得慢，就看得更仔细。</p></div>
+<div class="part-info" id="part-info" hidden><div class="part-buttons" id="part-buttons" aria-label="选择机构部件" hidden></div><h2 id="part-title">从摇柄到动作</h2><p id="part-copy"></p><img id="part-photo" alt="" hidden><p class="photo-credit" id="part-credit"></p></div>
+<button type="button" class="text-action" id="video-open">看这一面的实物录像 <span aria-hidden="true">↗</span></button>
+</aside>
+<div class="interactive" id="interactive">
+<div class="view-bar"><div class="view-modes" aria-label="观察层级"><button type="button" data-view="exterior" aria-pressed="true">外观</button><button type="button" data-view="interior" aria-pressed="false">内部机构</button><button type="button" data-view="connection" aria-pressed="false">实物连接</button></div><button type="button" id="orbit-toggle" aria-pressed="false">自由观察</button></div>
+<div class="model-stage" id="model-stage" role="group" aria-label="可手摇的 TRIO 木偶交互模型">
+<div id="canvas-host"></div>
+<img id="fallback-photo" src="assets/whole.webp" alt="三杯醒木的真实彩色成品：木箱两端各有手柄，上方是背靠背的比格犬与茶叶人。">
+<p id="load-status" class="load-status" role="status">正在载入原 CAD 模型…</p>
+<button type="button" id="crank-hit" class="crank-hit" aria-label="手柄：按住绕轴转动，也可用左右方向键微转" aria-describedby="crank-help" disabled><span class="grip-ring" aria-hidden="true"></span><span class="grip-label">按住转动</span></button>
+<span class="model-label">交互模型 · 木雕造型演绎</span>
+</div>
+<div class="operation-bar"><div class="operation-help"><span class="input-mark" aria-hidden="true"></span><p id="crank-help">按住手柄绕轴转动 · 停手即停<span>也可选中手柄，用 ← → 微转</span></p></div><div class="operation-actions"><button type="button" id="demo-toggle" aria-pressed="false">自动演示</button><button type="button" id="flip-side">转到另一面 <span aria-hidden="true">↻</span></button></div></div>
+<details class="reconstruction-note"><summary>这版怎样对应真实作品？</summary><p>凸轮、摆杆和顶板使用原始 CAD。茶叶人一侧的连杆长度与手部接点根据实拍和原模型重建，动作幅度为网页示意。人物、木纹和涂装按成品外观演绎。</p><p>两侧手柄分别控制各自机构。茶叶人只有一只前臂小幅上下运动。可打开对应一侧的实物录像查看原型动作。</p></details>
+</div>
+</section>
+<section class="origin-section content-section" id="origin" aria-labelledby="origin-title"><div class="section-heading"><p>故事从哪里来</p><h2 id="origin-title">从库村的一杯茶出发。</h2></div><div class="origin-grid"><figure class="grower-figure"><button type="button" class="image-button" data-lightbox="assets/grower.webp" data-caption="访谈对象吴振橙；图片来自乐活库村口述历史资料。"><img loading="lazy" src="assets/grower.webp" alt="库村制茶人吴振橙，团队实地访谈的对象。"></button><figcaption>访谈对象吴振橙 · 图源：乐活库村</figcaption></figure><div class="origin-copy"><p class="lead">制茶的技艺还在，<br>被年轻人看见的机会却在减少。</p><p>访谈中提到技艺传承者减少与其他茶类竞争。我们选择回应其中的文化传播问题：把泰顺三杯香放进年轻职场人熟悉的茶歇场景。</p><p>“累成狗”的网络梗，成为困倦比格犬的来源；茶叶人的形象则直接取自茶叶。先有“困倦—喝茶—恢复活力”的故事，再把它转成两面的机械木偶。</p><figure><img loading="lazy" src="assets/tea-house.webp" alt="团队实地前往的库村三杯茗香空间。"><figcaption>实地走访地点：三杯茗香 · 图源：乐活库村</figcaption></figure></div></div></section>
+<section class="making-section content-section" id="making" aria-labelledby="making-title"><div class="section-heading"><p>从故事到木雕</p><h2 id="making-title">让一个想法，真的动起来。</h2></div><div class="making-grid"><figure class="sketch"><div class="sketch-controls" aria-label="选择原始构思草图"><button type="button" data-sketch="dog" aria-pressed="true">举杯的故事</button><button type="button" data-sketch="tea" aria-pressed="false">打字的故事</button></div><button type="button" class="image-button" id="sketch-lightbox" data-lightbox="assets/concept.webp" data-caption="原始构思草图：角色、动作与机构之间的初步对应。"><img id="sketch-image" loading="lazy" src="assets/concept.webp" alt="原始手绘草图，包含角色、喝茶动作与凸轮机构的构思。"></button><figcaption>原始构思：先决定故事，再寻找能表达动作的机构。</figcaption></figure><div class="making-note"><img loading="lazy" src="assets/carving.webp" alt="手工削刻、打磨木质人物的原始制作过程。"><h3>手工里的判断</h3><p>先尝试樱桃木；制作时发现曲面和转折较难手工削刻，后来换用本次操作中更容易塑形的榉木。</p><p>将同一人的前后状态拆成两个角色，是制作可行性的选择。手动转过物件，就能接着看故事的下一部分。</p><details><summary>我在项目中做了什么</summary><p>下方机构的构想、整件作品的三维模型建构，以及人物的手工木雕。</p></details></div></div></section>
+<section class="exhibition-section content-section" id="exhibitions" aria-labelledby="exhibition-title"><div class="section-heading"><p>从工作台到展场</p><h2 id="exhibition-title">地方故事，走进公共空间。</h2></div><div class="venue-selector" aria-label="选择真实展出场地"><button type="button" data-venue="kucun" aria-pressed="true">泰顺库村</button><button type="button" data-venue="mixc" aria-pressed="false">温州滨江万象城</button></div><div class="venue-layout"><figure><button type="button" class="image-button" id="venue-photo-button" data-lightbox="assets/kucun.webp" data-caption="泰顺库村青年共创基地的真实展出，图源：乐活库村。"><img id="venue-photo" loading="lazy" src="assets/kucun.webp" alt="三杯醒木实物与项目展板在库村青年共创基地陈列。"></button><figcaption id="venue-credit">真实展出记录 · 乐活库村公众号图片</figcaption></figure><div><h3 id="venue-title">库村 · 青年共创基地</h3><p id="venue-copy">温州肯恩大学产品设计工作室与南浦溪镇的校地合作，以机关木偶演绎泰顺地方文化。《三杯醒木》作为课程成果，在库村青年共创基地展出。</p><p id="venue-secondary">作品回到故事的来源地，与其他机械木偶共同呈现当地文化。</p><figure class="venue-detail" id="venue-detail" hidden><button type="button" class="image-button" data-lightbox="assets/mixc-detail.webp" data-caption="三杯醒木在温州滨江万象城的实际陈列，原始影像画面。"><img loading="lazy" src="assets/mixc-detail.webp" alt="三杯醒木实物及项目展板在温州滨江万象城陈列。"></button><figcaption>《三杯醒木》的现场陈列 · 原始影像画面</figcaption></figure></div></div></section>
+<section class="extension-section content-section" aria-labelledby="extension-title"><div class="extension-copy"><p class="section-kicker">后续构想</p><h2 id="extension-title">把一段茶歇，<br>带回日常。</h2><p>以角色、茶包与包装为触点，探索地方茶与收藏物件的结合。保留故事，也为年轻人接触三杯香提供另一种入口。</p><p class="concept-label">概念延展 · 早期 AI 辅助画面<br>尚未制造或签约合作</p></div><button type="button" class="image-button" data-lightbox="assets/packaging.webp" data-caption="早期 AI 辅助包装与收藏产品概念；未制造或签约。"><img loading="lazy" src="assets/packaging.webp" alt="茶包、角色卡与盒装收藏产品的早期概念延展。"></button></section>
+</main>
+<footer><a class="wordmark" href="#play">TRIO WAKE<span>三杯醒木</span></a><p>叶浩逸 · 产品设计 / 手工与机械叙事</p><a href="#play">回到木偶</a></footer>
+<dialog id="media-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">实物运行记录</h2><button type="button" id="dialog-close" aria-label="关闭窗口">关闭 ×</button></div><video id="real-video" controls playsinline preload="none"></video><img id="lightbox-image" alt="" hidden><p id="dialog-caption"></p></dialog>
+<div id="status-live" class="sr-only" role="status" aria-live="polite"></div>
+<script type="module">import('./app.js').catch(e=>{console.error(e);document.getElementById('load-status').textContent='交互模型未能载入。仍可查看实物与制作记录。';});</script>
+<script>window.addEventListener('error',()=>{if(!window.trioReady){document.getElementById('load-status').textContent='交互模型未能载入。下方仍可查看实物与制作记录。';}});</script>
+</body></html>
